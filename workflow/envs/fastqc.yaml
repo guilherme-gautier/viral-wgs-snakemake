@@ -1,0 +1,11 @@
+name: fastqc
+
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+
+channel_priority: strict
+
+dependencies:
+  - fastqc=0.13.0
