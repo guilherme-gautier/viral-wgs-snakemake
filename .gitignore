@@ -1,0 +1,56 @@
+
+# ==========================================
+# Snakemake
+# ==========================================
+
+# Diretório de trabalho, metadados e ambientes
+.snakemake/
+
+# ==========================================
+# Dados e resultados da análise
+# ==========================================
+
+# Dados brutos de entrada
+data/raw/
+
+# Resultados gerados pelo workflow
+results/
+
+# Logs de execução
+logs/
+
+# Benchmarks
+benchmarks/
+
+# ==========================================
+# Python
+# ==========================================
+
+# Arquivos compilados e cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Ambientes virtuais Python
+.venv/
+venv/
+env/
+ENV/
+
+# ==========================================
+# VS Code
+# ==========================================
+
+# Arquivos temporários de execução parcial
+tempCodeRunnerFile.py
+
+# ==========================================
+# Ubuntu / arquivos temporários
+# ==========================================
+
+# Arquivos temporários de editores
+*~
+
+# Arquivos de sistema
+.DS_Store
+Thumbs.db
