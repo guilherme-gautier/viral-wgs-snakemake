@@ -1,0 +1,11 @@
+# Diretórios de entrada (input) e saída (output)
+paths:
+  raw_reads: "data/raw"
+  fastqc_results: "results/fastqc_raw"
+  fastqc_logs: "logs/fastqc_raw"
+  fastqc_benchmarks: "benchmarks/fastqc_raw"
+
+# Parâmetros de execução do FastQC
+fastqc:
+  threads: 2
+  mem_mb: 1536

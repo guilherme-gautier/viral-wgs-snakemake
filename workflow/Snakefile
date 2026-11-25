@@ -1,0 +1,24 @@
+# Carregamento da configuração
+configfile: "config/config.yaml"
+
+# Diretórios definidos na configuração
+RAW_READS_DIR = config['paths']['raw_reads']
+FASTQC_RESULTS_DIR = config['paths']['fastqc_results']
+
+# Descoberta das amostras a partir dos arquivos R1
+SAMPLES = glob_wildcards(f"{RAW_READS_DIR}/{{sample}}/{{sample}}_1.fastq.gz").sample
+
+# Targets padrão do workflow
+rule all:
+    input:
+        # Relatórios FastQC das reads R1 e R2 brutas
+        expand(f"{FASTQC_RESULTS_DIR}/{{sample}}/{{sample}}_1_fastqc.{{ext}}", 
+                ext=['html', 'zip'],
+                sample=SAMPLES),
+
+        expand(f"{FASTQC_RESULTS_DIR}/{{sample}}/{{sample}}_2_fastqc.{{ext}}", 
+                ext=['html', 'zip'],
+                sample=SAMPLES),
+
+# Importação dos módulos .smk
+include: "rules/fastqc_raw.smk"
