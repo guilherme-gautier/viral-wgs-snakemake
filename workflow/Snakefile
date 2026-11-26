@@ -19,7 +19,11 @@ rule all:
                 sample=SAMPLES,
                 read=[1, 2],
                 ext=['html', 'zip']
-        )
+        ),
+
+        # MultiQC - Módulo: multiqc_raw - Rule: multiqc_raw
+        str(PATHS['multiqc_results']/config['multiqc']['raw']['filename']),
 
 # Importação dos módulos
 include: "rules/fastqc_raw.smk"
+include: "rules/multiqc_raw.smk"
