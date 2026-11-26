@@ -24,6 +24,27 @@ rule all:
         # MultiQC - Módulo: multiqc_raw - Rule: multiqc_raw
         str(PATHS['multiqc_results']/config['multiqc']['raw']['filename']),
 
+        # Fastp - Módulo: fastp_raw.smk - Rule: fastp
+        expand(
+                str(PATHS['fastp_results']/"{sample}"/"{sample}_{read}.fastp.fastq.gz"),
+                sample=SAMPLES,
+                read=[1, 2]
+        ),
+
+        expand(
+                str(PATHS['fastp_results']/"{sample}"/"{sample}_{read}.unpaired.fastp.fastq.gz"),
+                sample=SAMPLES,
+                read=[1, 2]
+        ),
+
+        expand(
+                str(PATHS['fastp_results']/"{sample}"/"{sample}.fastp.{ext}"),
+                sample=SAMPLES,
+                ext=['html', 'json']
+        ),
+
+
 # Importação dos módulos
 include: "rules/fastqc_raw.smk"
 include: "rules/multiqc_raw.smk"
+include: "rules/fastp_raw.smk"
