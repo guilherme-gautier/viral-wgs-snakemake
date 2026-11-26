@@ -1,24 +1,25 @@
+from pathlib import Path
+
+
 # Carregamento da configuração
 configfile: "config/config.yaml"
 
-# Diretórios definidos na configuração
-RAW_READS_DIR = config['paths']['raw_reads']
-FASTQC_RESULTS_DIR = config['paths']['fastqc_results']
+# Caminhos definidos na configuração
+PATHS = {name: Path(path) for name, path in config["paths"].items()}
 
 # Descoberta das amostras a partir dos arquivos R1
-SAMPLES = glob_wildcards(f"{RAW_READS_DIR}/{{sample}}/{{sample}}_1.fastq.gz").sample
+SAMPLES = glob_wildcards(str(PATHS['raw_reads']/"{sample}"/"{sample}_1.fastq.gz")).sample
 
 # Targets padrão do workflow
 rule all:
     input:
-        # Relatórios FastQC das reads R1 e R2 brutas
-        expand(f"{FASTQC_RESULTS_DIR}/{{sample}}/{{sample}}_1_fastqc.{{ext}}", 
-                ext=['html', 'zip'],
-                sample=SAMPLES),
+        # FastQC - Módulo: fastqc_raw.smk - Rule: fastqc_raw
+        expand(
+                str(PATHS['fastqc_results']/"{sample}"/"{sample}_{read}_fastqc.{ext}"),
+                sample=SAMPLES,
+                read=[1, 2],
+                ext=['html', 'zip']
+        )
 
-        expand(f"{FASTQC_RESULTS_DIR}/{{sample}}/{{sample}}_2_fastqc.{{ext}}", 
-                ext=['html', 'zip'],
-                sample=SAMPLES),
-
-# Importação dos módulos .smk
+# Importação dos módulos
 include: "rules/fastqc_raw.smk"
