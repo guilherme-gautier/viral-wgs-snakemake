@@ -10,6 +10,10 @@ paths:
   multiqc_logs: "logs/multiqc_raw"
   multiqc_benchmarks: "benchmarks/multiqc_raw"
 
+  fastp_results: "results/fastp_raw"
+  fastp_logs: "logs/fastp_raw"
+  fastp_benchmarks: "benchmarks/fastp_raw"
+
 # Parâmetros de execução do FastQC
 fastqc:
   threads: 2
@@ -23,3 +27,28 @@ multiqc:
   raw:
     title: "Relatório de Qualidade: Dados Brutos"
     filename: "multiqc_report.html"
+
+# Parâmetros de execução do Fastp
+fastp:
+  threads: 4
+  mem_mb: 1536
+
+  trim_front1: 15
+  trim_front2: 15
+
+  cut_window_size: 4
+  cut_mean_quality: 20
+
+  qualified_quality_phred: 30
+  unqualified_percent_limit: 40
+  n_base_limit: 0
+
+  complexity_threshold: 30
+  length_required: 50
+
+  detect_adapter_for_pe: true
+  correction: true
+  trim_poly_g: true
+  trim_poly_x: true
+  cut_tail: true
+  low_complexity_filter: true

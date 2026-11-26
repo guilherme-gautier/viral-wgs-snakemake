@@ -1,0 +1,11 @@
+name: fastp
+
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+
+channel_priority: strict
+
+dependencies:
+  - fastp=1.4.0
