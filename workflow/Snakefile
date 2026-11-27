@@ -54,9 +54,13 @@ rule all:
         # MultiQC - Módulo: multiqc_fastqc_fastp - Rule: multiqc_fastqc_fastp
         str(PATHS['multiqc_fastqc_fastp_results']/config['multiqc']['fastqc_fastp']['filename']),
 
+        # MultiQC - Módulo: multiqc_fastp - Rule: multiqc_fastp
+        str(PATHS['multiqc_fastp_results']/config['multiqc']['fastp']['filename']),
+
 # Importação dos módulos
 include: "rules/fastqc_raw.smk"
 include: "rules/multiqc_raw.smk"
 include: "rules/fastp_raw.smk"
 include: "rules/fastqc_fastp.smk"
 include: "rules/multiqc_fastqc_fastp.smk"
+include: "rules/multiqc_fastp.smk"
