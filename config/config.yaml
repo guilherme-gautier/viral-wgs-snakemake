@@ -18,6 +18,10 @@ paths:
   fastqc_fastp_logs: "logs/fastqc_fastp"
   fastqc_fastp_benchmarks: "benchmarks/fastqc_fastp"
 
+  multiqc_fastqc_fastp_results: "results/multiqc_fastqc_fastp"
+  multiqc_fastqc_fastp_logs: "logs/multiqc_fastqc_fastp"
+  multiqc_fastqc_fastp_benchmarks: "benchmarks/multiqc_fastqc_fastp"
+
 # Parâmetros de execução do FastQC
 fastqc:
   threads: 2
@@ -30,6 +34,10 @@ multiqc:
 
   raw:
     title: "Relatório de Qualidade: Dados Brutos"
+    filename: "multiqc_report.html"
+  
+  fastqc_fastp:
+    title: "Relatório de Qualidade: Reads Processadas pelo Fastp"
     filename: "multiqc_report.html"
 
 # Parâmetros de execução do Fastp
