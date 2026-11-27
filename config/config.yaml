@@ -14,6 +14,10 @@ paths:
   fastp_logs: "logs/fastp_raw"
   fastp_benchmarks: "benchmarks/fastp_raw"
 
+  fastqc_fastp_results: "results/fastqc_fastp"
+  fastqc_fastp_logs: "logs/fastqc_fastp"
+  fastqc_fastp_benchmarks: "benchmarks/fastqc_fastp"
+
 # Parâmetros de execução do FastQC
 fastqc:
   threads: 2

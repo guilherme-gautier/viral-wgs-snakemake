@@ -43,8 +43,16 @@ rule all:
                 ext=['html', 'json']
         ),
 
+        # FastQC - Módulo: fastqc_fastp - Rule: fastqc_fastp
+        expand(
+                str(PATHS['fastqc_fastp_results']/"{sample}"/"{sample}_{read}.fastp_fastqc.{ext}"),
+                sample=SAMPLES,
+                read=[1, 2],
+                ext=['html', 'zip']
+        ),
 
 # Importação dos módulos
 include: "rules/fastqc_raw.smk"
 include: "rules/multiqc_raw.smk"
 include: "rules/fastp_raw.smk"
+include: "rules/fastqc_fastp.smk"
