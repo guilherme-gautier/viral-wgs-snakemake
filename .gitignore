@@ -13,6 +13,9 @@
 # Dados brutos de entrada
 data/raw/
 
+# Resources
+resources/
+
 # Resultados gerados pelo workflow
 results/
 
