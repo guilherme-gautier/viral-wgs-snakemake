@@ -35,6 +35,10 @@ paths:
   fastqc_bowtie2_host_depletion_logs: "logs/fastqc_bowtie2_host_depletion"
   fastqc_bowtie2_host_depletion_benchmarks: "benchmarks/fastqc_bowtie2_host_depletion"
 
+  multiqc_fastqc_bowtie2_host_depletion_results: "results/multiqc_fastqc_bowtie2_host_depletion"
+  multiqc_fastqc_bowtie2_host_depletion_logs: "logs/multiqc_fastqc_bowtie2_host_depletion"
+  multiqc_fastqc_bowtie2_host_depletion_benchmarks: "benchmarks/multiqc_fastqc_bowtie2_host_depletion"
+
 # Parâmetros de execução do FastQC
 fastqc:
   threads: 2
@@ -55,6 +59,10 @@ multiqc:
   
   fastp:
     title: "Relatório de Qualidade: Reads Processadas pelo Fastp"
+    filename: "multiqc_report.html"
+  
+  fastqc_bowtie2_host_depletion:
+    title: "Relatório de Qualidade: Reads após a Depleção do Hospedeiro"
     filename: "multiqc_report.html"
 
 # Parâmetros de execução do Fastp
