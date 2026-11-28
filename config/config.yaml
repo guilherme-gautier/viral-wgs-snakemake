@@ -26,6 +26,11 @@ paths:
   multiqc_fastp_logs: "logs/multiqc_fastp"
   multiqc_fastp_benchmarks: "benchmarks/multiqc_fastp"
 
+  host_reference_index: "resources/indexes/human/bowtie2/chm13.draft_v1.0_plusY/chm13.draft_v1.0_plusY"
+  bowtie2_host_depletion_results: "results/bowtie2_host_depletion"
+  bowtie2_host_depletion_logs: "logs/bowtie2_host_depletion"
+  bowtie2_host_depletion_benchmarks: "benchmarks/bowtie2_host_depletion"
+
 # Parâmetros de execução do FastQC
 fastqc:
   threads: 2
@@ -72,3 +77,14 @@ fastp:
   trim_poly_x: true
   cut_tail: true
   low_complexity_filter: true
+
+# Parâmetros de execução do Bowtie2 (depleção do hospedeiro)
+bowtie2_host_depletion:
+  alignment_mode: "--very-sensitive-local"
+  max_threads: 4
+  bowtie2_threads: 4
+  samtools_threads: 2
+  mem_mb: 4096
+  max_alignments: 1
+  include_flags: 12
+  exclude_flags: 2304
