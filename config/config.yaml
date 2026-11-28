@@ -31,6 +31,10 @@ paths:
   bowtie2_host_depletion_logs: "logs/bowtie2_host_depletion"
   bowtie2_host_depletion_benchmarks: "benchmarks/bowtie2_host_depletion"
 
+  fastqc_bowtie2_host_depletion_results: "results/fastqc_bowtie2_host_depletion"
+  fastqc_bowtie2_host_depletion_logs: "logs/fastqc_bowtie2_host_depletion"
+  fastqc_bowtie2_host_depletion_benchmarks: "benchmarks/fastqc_bowtie2_host_depletion"
+
 # Parâmetros de execução do FastQC
 fastqc:
   threads: 2
