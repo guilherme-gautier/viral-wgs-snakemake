@@ -57,6 +57,14 @@ rule all:
         # MultiQC - Módulo: multiqc_fastp - Rule: multiqc_fastp
         str(PATHS['multiqc_fastp_results']/config['multiqc']['fastp']['filename']),
 
+        # Bowtie2 - Módulo: bowtie2_host_depletion - Rule: bowtie2_host_depletion
+        expand(
+                str(PATHS['bowtie2_host_depletion_results']/"{sample}"/"{sample}_{read}.bowtie2_host_depletion.fastq.gz"),
+                sample=SAMPLES,
+                read=[1, 2]
+        ),
+
+
 # Importação dos módulos
 include: "rules/fastqc_raw.smk"
 include: "rules/multiqc_raw.smk"
@@ -64,3 +72,4 @@ include: "rules/fastp_raw.smk"
 include: "rules/fastqc_fastp.smk"
 include: "rules/multiqc_fastqc_fastp.smk"
 include: "rules/multiqc_fastp.smk"
+include: "rules/bowtie2_host_depletion.smk"

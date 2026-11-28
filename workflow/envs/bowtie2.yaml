@@ -1,0 +1,12 @@
+name: bowtie2
+
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+
+channel_priority: strict
+
+dependencies:
+  - bowtie2=2.5.5
+  - samtools=1.25
