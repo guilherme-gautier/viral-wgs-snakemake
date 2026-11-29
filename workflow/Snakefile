@@ -105,6 +105,9 @@ rule all:
                 coverage_type=['coverage', 'depth']
         ),
 
+        # MultiQC - Módulo: multiqc_samtools_coverage.smk - Rule: multiqc_samtools_coverage
+        str(PATHS['multiqc_samtools_coverage_results']/config['multiqc']['samtools_coverage']['filename']),
+
 # Importação dos módulos
 include: "rules/fastqc_raw.smk"
 include: "rules/multiqc_raw.smk"
@@ -120,3 +123,4 @@ include: "rules/multiqc_kraken2.smk"
 include: "rules/bowtie2_index.smk"
 include: "rules/bowtie2_mapping.smk"
 include: "rules/samtools_coverage_depth.smk"
+include: "rules/multiqc_samtools_coverage.smk"
