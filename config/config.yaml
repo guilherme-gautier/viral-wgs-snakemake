@@ -39,6 +39,11 @@ paths:
   multiqc_fastqc_bowtie2_host_depletion_logs: "logs/multiqc_fastqc_bowtie2_host_depletion"
   multiqc_fastqc_bowtie2_host_depletion_benchmarks: "benchmarks/multiqc_fastqc_bowtie2_host_depletion"
 
+  kraken2_database: "resources/databases/kraken2/k2_viral_20261022"
+  kraken2_results: "results/kraken2"
+  kraken2_logs: "logs/kraken2"
+  kraken2_benchmarks: "benchmarks/kraken2"
+
 # Parâmetros de execução do FastQC
 fastqc:
   threads: 2
@@ -100,3 +105,9 @@ bowtie2_host_depletion:
   max_alignments: 1
   include_flags: 12
   exclude_flags: 2304
+
+# Parâmetros de execução do Kraken2
+kraken2:
+  threads: 2
+  mem_mb: 1024
+  confidence: 0.1
