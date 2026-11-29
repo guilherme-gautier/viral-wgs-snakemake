@@ -61,6 +61,10 @@ paths:
   samtools_coverage_depth_logs: "logs/samtools_coverage_depth"
   samtools_coverage_depth_benchmarks: "benchmarks/samtools_coverage_depth"
 
+  multiqc_samtools_coverage_results: "results/multiqc_samtools_coverage"
+  multiqc_samtools_coverage_logs: "logs/multiqc_samtools_coverage"
+  multiqc_samtools_coverage_benchmarks: "benchmarks/multiqc_samtools_coverage"
+
 # Parâmetros de execução do FastQC
 fastqc:
   threads: 2
@@ -89,6 +93,10 @@ multiqc:
 
   kraken2:
     title: "Relatório de Classificação Taxonômica: Kraken2"
+    filename: "multiqc_report.html"
+
+  samtools_coverage:
+    title: "Relatório de Cobertura Horizontal: Samtools"
     filename: "multiqc_report.html"
 
 # Parâmetros de execução do Fastp
