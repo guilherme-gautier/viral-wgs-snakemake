@@ -91,6 +91,13 @@ rule all:
                 index=[1, 2, 3, 4, 'rev.1', 'rev.2']
         ),
 
+        # Bowtie2 - Módulo: bowtie2_mapping.smk - Rule: bowtie2_mapping
+        expand(
+                str(PATHS['bowtie2_mapping_results']/"{sample}"/"{sample}.bowtie2_mapping.sorted.bam{ext}"),
+                sample=SAMPLES,
+                ext=['', '.bai']
+        ),
+
 # Importação dos módulos
 include: "rules/fastqc_raw.smk"
 include: "rules/multiqc_raw.smk"
@@ -104,3 +111,4 @@ include: "rules/multiqc_fastqc_bowtie2_host_depletion.smk"
 include: "rules/kraken2.smk"
 include: "rules/multiqc_kraken2.smk"
 include: "rules/bowtie2_index.smk"
+include: "rules/bowtie2_mapping.smk"
