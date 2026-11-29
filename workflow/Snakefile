@@ -108,6 +108,9 @@ rule all:
         # MultiQC - Módulo: multiqc_samtools_coverage.smk - Rule: multiqc_samtools_coverage
         str(PATHS['multiqc_samtools_coverage_results']/config['multiqc']['samtools_coverage']['filename']),
 
+        # Samtools - Módulo: samtools_faidx.smk - Rule: samtools_faidx
+        str(PATHS['viral_reference_fai']),
+
 # Importação dos módulos
 include: "rules/fastqc_raw.smk"
 include: "rules/multiqc_raw.smk"
@@ -124,3 +127,4 @@ include: "rules/bowtie2_index.smk"
 include: "rules/bowtie2_mapping.smk"
 include: "rules/samtools_coverage_depth.smk"
 include: "rules/multiqc_samtools_coverage.smk"
+include: "rules/samtools_faidx.smk"
