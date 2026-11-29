@@ -80,7 +80,10 @@ rule all:
                 str(PATHS['kraken2_results']/"{sample}"/"{sample}.kraken2.{ext}.txt"),
                 sample=SAMPLES,
                 ext=['report', 'output']
-        )
+        ),
+
+        # MultiQC - Módulo: multiqc_kraken2 - Rule: multiqc_kraken2
+        str(PATHS['multiqc_kraken2_results']/config['multiqc']['kraken2']['filename']),
 
 # Importação dos módulos
 include: "rules/fastqc_raw.smk"
@@ -93,3 +96,4 @@ include: "rules/bowtie2_host_depletion.smk"
 include: "rules/fastqc_bowtie2_host_depletion.smk"
 include: "rules/multiqc_fastqc_bowtie2_host_depletion.smk"
 include: "rules/kraken2.smk"
+include: "rules/multiqc_kraken2.smk"
