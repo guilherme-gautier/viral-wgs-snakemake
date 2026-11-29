@@ -21,7 +21,7 @@ rule all:
                 ext=['html', 'zip']
         ),
 
-        # MultiQC - Módulo: multiqc_raw - Rule: multiqc_raw
+        # MultiQC - Módulo: multiqc_raw.smk - Rule: multiqc_raw
         str(PATHS['multiqc_results']/config['multiqc']['raw']['filename']),
 
         # Fastp - Módulo: fastp_raw.smk - Rule: fastp
@@ -43,7 +43,7 @@ rule all:
                 ext=['html', 'json']
         ),
 
-        # FastQC - Módulo: fastqc_fastp - Rule: fastqc_fastp
+        # FastQC - Módulo: fastqc_fastp.smk - Rule: fastqc_fastp
         expand(
                 str(PATHS['fastqc_fastp_results']/"{sample}"/"{sample}_{read}.fastp_fastqc.{ext}"),
                 sample=SAMPLES,
@@ -51,20 +51,20 @@ rule all:
                 ext=['html', 'zip']
         ),
 
-        # MultiQC - Módulo: multiqc_fastqc_fastp - Rule: multiqc_fastqc_fastp
+        # MultiQC - Módulo: multiqc_fastqc_fastp.smk - Rule: multiqc_fastqc_fastp
         str(PATHS['multiqc_fastqc_fastp_results']/config['multiqc']['fastqc_fastp']['filename']),
 
-        # MultiQC - Módulo: multiqc_fastp - Rule: multiqc_fastp
+        # MultiQC - Módulo: multiqc_fastp.smk - Rule: multiqc_fastp
         str(PATHS['multiqc_fastp_results']/config['multiqc']['fastp']['filename']),
 
-        # Bowtie2 - Módulo: bowtie2_host_depletion - Rule: bowtie2_host_depletion
+        # Bowtie2 - Módulo: bowtie2_host_depletion.smk - Rule: bowtie2_host_depletion
         expand(
                 str(PATHS['bowtie2_host_depletion_results']/"{sample}"/"{sample}_{read}.bowtie2_host_depletion.fastq.gz"),
                 sample=SAMPLES,
                 read=[1, 2]
         ),
 
-        # FastQC - Módulo: fastqc_bowtie2_host_depletion - Rule: fastqc_bowtie2_host_depletion
+        # FastQC - Módulo: fastqc_bowtie2_host_depletion.smk - Rule: fastqc_bowtie2_host_depletion
         expand(
                 str(PATHS['fastqc_bowtie2_host_depletion_results']/"{sample}"/"{sample}_{read}.bowtie2_host_depletion_fastqc.{ext}"),
                 sample=SAMPLES,
@@ -72,17 +72,17 @@ rule all:
                 ext=['html', 'zip']
         ),
 
-        # MultiQC - Módulo: multiqc_fastqc_bowtie2_host_depletion - Rule: multiqc_fastqc_bowtie2_host_depletion
+        # MultiQC - Módulo: multiqc_fastqc_bowtie2_host_depletion.smk - Rule: multiqc_fastqc_bowtie2_host_depletion
         str(PATHS['multiqc_fastqc_bowtie2_host_depletion_results']/config['multiqc']['fastqc_bowtie2_host_depletion']['filename']),
 
-        # Kraken2 - Módulo: kraken2 - Rule: kraken2
+        # Kraken2 - Módulo: kraken2.smk - Rule: kraken2
         expand(
                 str(PATHS['kraken2_results']/"{sample}"/"{sample}.kraken2.{ext}.txt"),
                 sample=SAMPLES,
                 ext=['report', 'output']
         ),
 
-        # MultiQC - Módulo: multiqc_kraken2 - Rule: multiqc_kraken2
+        # MultiQC - Módulo: multiqc_kraken2.smk - Rule: multiqc_kraken2
         str(PATHS['multiqc_kraken2_results']/config['multiqc']['kraken2']['filename']),
 
         # Bowtie2 - Módulo: bowtie2_index.smk - Rule: bowtie2_index
