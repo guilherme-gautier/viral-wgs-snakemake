@@ -44,6 +44,10 @@ paths:
   kraken2_logs: "logs/kraken2"
   kraken2_benchmarks: "benchmarks/kraken2"
 
+  multiqc_kraken2_results: "results/multiqc_kraken2"
+  multiqc_kraken2_logs: "logs/multiqc_kraken2"
+  multiqc_kraken2_benchmarks: "benchmarks/multiqc_kraken2"
+
 # Parâmetros de execução do FastQC
 fastqc:
   threads: 2
@@ -68,6 +72,10 @@ multiqc:
   
   fastqc_bowtie2_host_depletion:
     title: "Relatório de Qualidade: Reads após a Depleção do Hospedeiro"
+    filename: "multiqc_report.html"
+
+  kraken2:
+    title: "Relatório de Classificação Taxonômica: Kraken2"
     filename: "multiqc_report.html"
 
 # Parâmetros de execução do Fastp
