@@ -53,6 +53,10 @@ paths:
   bowtie2_index_logs: "logs/bowtie2_index"
   bowtie2_index_benchmarks: "benchmarks/bowtie2_index"
 
+  bowtie2_mapping_results: "results/bowtie2_mapping"
+  bowtie2_mapping_logs: "logs/bowtie2_mapping"
+  bowtie2_mapping_benchmarks: "benchmarks/bowtie2_mapping"
+
 # Parâmetros de execução do FastQC
 fastqc:
   threads: 2
@@ -129,3 +133,11 @@ kraken2:
 bowtie2_index:
   threads: 2
   mem_mb: 512
+
+# Parâmetros de execuçaõ do Bowtie2 (mapping)
+bowtie2_mapping:
+  alignment_mode: "--very-sensitive-local"
+  bowtie2_threads: 2
+  samtools_threads: 1
+  max_threads: 2
+  mem_mb: 1024
