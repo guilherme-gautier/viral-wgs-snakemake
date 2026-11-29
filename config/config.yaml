@@ -48,6 +48,11 @@ paths:
   multiqc_kraken2_logs: "logs/multiqc_kraken2"
   multiqc_kraken2_benchmarks: "benchmarks/multiqc_kraken2"
 
+  viral_reference_fasta: "resources/references/viral/ZIKV/NC_035889.1.fasta"
+  viral_reference_index_prefix: "resources/references/viral/ZIKV/NC_035889.1"
+  bowtie2_index_logs: "logs/bowtie2_index"
+  bowtie2_index_benchmarks: "benchmarks/bowtie2_index"
+
 # Parâmetros de execução do FastQC
 fastqc:
   threads: 2
@@ -119,3 +124,8 @@ kraken2:
   threads: 2
   mem_mb: 1024
   confidence: 0.1
+
+# Parâmetros de execução do Bowtie2 (index)
+bowtie2_index:
+  threads: 2
+  mem_mb: 512
