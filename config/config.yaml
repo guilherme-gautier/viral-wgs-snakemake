@@ -65,6 +65,10 @@ paths:
   multiqc_samtools_coverage_logs: "logs/multiqc_samtools_coverage"
   multiqc_samtools_coverage_benchmarks: "benchmarks/multiqc_samtools_coverage"
 
+  viral_reference_fai: "resources/references/viral/ZIKV/NC_035889.1.fasta.fai"
+  samtools_faidx_logs: "logs/samtools_faidx"
+  samtools_faidx_benchmarks: "benchmarks/samtools_faidx"
+
 # Parâmetros de execução do FastQC
 fastqc:
   threads: 2
@@ -158,5 +162,10 @@ bowtie2_mapping:
 samtools_coverage_depth:
   min_mapq: 30
   min_baseq: 30
+  threads: 1
+  mem_mb: 512
+
+# Parâmetros de execução do Samtools (index)
+samtools_faidx:
   threads: 1
   mem_mb: 512
