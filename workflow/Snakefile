@@ -98,6 +98,13 @@ rule all:
                 ext=['', '.bai']
         ),
 
+        # Samtools - Módulo: samtools_coverage_depth.smk - Rule: samtools_coverage_depth
+        expand(
+                str(PATHS['samtools_coverage_depth_results']/"{sample}"/"{sample}.{coverage_type}.tsv"),
+                sample=SAMPLES,
+                coverage_type=['coverage', 'depth']
+        ),
+
 # Importação dos módulos
 include: "rules/fastqc_raw.smk"
 include: "rules/multiqc_raw.smk"
@@ -112,3 +119,4 @@ include: "rules/kraken2.smk"
 include: "rules/multiqc_kraken2.smk"
 include: "rules/bowtie2_index.smk"
 include: "rules/bowtie2_mapping.smk"
+include: "rules/samtools_coverage_depth.smk"
