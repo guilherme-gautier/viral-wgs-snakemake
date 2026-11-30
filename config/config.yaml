@@ -81,6 +81,10 @@ paths:
   bedtools_consensus_mask_logs: "logs/bedtools_consensus_mask"
   bedtools_consensus_mask_benchmarks: "benchmarks/bedtools_consensus_mask"
 
+  bcftools_consensus_results: "results/bcftools_consensus"
+  bcftools_consensus_logs: "logs/bcftools_consensus"
+  bcftools_consensus_benchmarks: "benchmarks/bcftools_consensus"
+
 # Parâmetros de execução do FastQC
 fastqc:
   threads: 2
@@ -215,3 +219,9 @@ bedtools:
     threads: 1
     mem_mb: 512
     min_depth: 100
+
+# Parâmetros de execução do BCFtools
+bcftools:
+  consensus:
+    threads: 1
+    mem_mb: 512
