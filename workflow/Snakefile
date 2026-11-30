@@ -117,6 +117,12 @@ rule all:
                 sample=SAMPLES
         ),
 
+        # iVar - Módulo: ivar_variant_calling.smk - Rule: ivar_variant_calling
+        expand(
+                str(PATHS['ivar_variant_calling_results']/"{sample}"/"{sample}.ivar.tsv"),
+                sample=SAMPLES
+        ),
+
 # Importação dos módulos
 include: "rules/fastqc_raw.smk"
 include: "rules/multiqc_raw.smk"
@@ -135,3 +141,4 @@ include: "rules/samtools_coverage_depth.smk"
 include: "rules/multiqc_samtools_coverage.smk"
 include: "rules/samtools_faidx.smk"
 include: "rules/lofreq_variant_calling.smk"
+include: "rules/ivar_variant_calling.smk"

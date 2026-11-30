@@ -73,6 +73,10 @@ paths:
   lofreq_variant_calling_logs: "logs/lofreq_variant_calling"
   lofreq_variant_calling_benchmarks: "benchmarks/lofreq_variant_calling"
 
+  ivar_variant_calling_results: "results/ivar_variant_calling"
+  ivar_variant_calling_logs: "logs/ivar_variant_calling"
+  ivar_variant_calling_benchmarks: "benchmarks/ivar_variant_calling"
+
 # Parâmetros de execução do FastQC
 fastqc:
   threads: 2
@@ -189,3 +193,15 @@ lofreq:
     min_mapq: 30
     min_cov: 100
     allele_freq: 0.50
+
+# Parâmetros de execução do iVar:
+ivar:
+  variant_calling:
+    threads: 1
+    mem_mb: 512
+    max_depth: 1000000
+    samtools_min_mapq: 30
+    samtools_min_baseq: 30
+    ivar_baseq: 30
+    allele_freq: 0.50
+    min_depth: 100

@@ -1,0 +1,12 @@
+name: ivar
+
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+
+channel_priority: strict
+
+dependencies:
+  - ivar=1.4.4
+  - samtools=1.21
