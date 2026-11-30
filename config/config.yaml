@@ -85,6 +85,10 @@ paths:
   bcftools_consensus_logs: "logs/bcftools_consensus"
   bcftools_consensus_benchmarks: "benchmarks/bcftools_consensus"
 
+  ivar_consensus_results: "results/ivar_consensus"
+  ivar_consensus_logs: "logs/ivar_consensus"
+  ivar_consensus_benchmarks: "benchmarks/ivar_consensus"
+
 # Parâmetros de execução do FastQC
 fastqc:
   threads: 2
@@ -213,6 +217,16 @@ ivar:
     ivar_baseq: 30
     allele_freq: 0.50
     min_depth: 100
+
+  consensus:
+    threads: 1
+    max_depth: 1000000
+    min_mapq: 30
+    min_baseq: 30
+    allele_freq: 0.50
+    min_depth: 100
+    low_depth_char: "N"
+    mem_mb: 512
 
 bedtools:
   consensus_mask:
