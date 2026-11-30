@@ -69,6 +69,10 @@ paths:
   samtools_faidx_logs: "logs/samtools_faidx"
   samtools_faidx_benchmarks: "benchmarks/samtools_faidx"
 
+  lofreq_variant_calling_results: "results/lofreq_variant_calling"
+  lofreq_variant_calling_logs: "logs/lofreq_variant_calling"
+  lofreq_variant_calling_benchmarks: "benchmarks/lofreq_variant_calling"
+
 # Parâmetros de execução do FastQC
 fastqc:
   threads: 2
@@ -169,3 +173,19 @@ samtools_coverage_depth:
 samtools_faidx:
   threads: 1
   mem_mb: 512
+
+# Parâmetros de execução do LoFreq:
+lofreq:
+  indelqual:
+    threads: 1
+    mem_mb: 1024
+    mode: "--dindel"
+
+  variant_calling:
+    threads: 4
+    mem_mb: 1024
+    min_baseq: 30
+    min_alt_baseq: 30
+    min_mapq: 30
+    min_cov: 100
+    allele_freq: 0.50
