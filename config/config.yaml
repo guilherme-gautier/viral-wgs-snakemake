@@ -77,6 +77,10 @@ paths:
   ivar_variant_calling_logs: "logs/ivar_variant_calling"
   ivar_variant_calling_benchmarks: "benchmarks/ivar_variant_calling"
 
+  bedtools_consensus_mask_results: "results/bedtools_consensus_mask"
+  bedtools_consensus_mask_logs: "logs/bedtools_consensus_mask"
+  bedtools_consensus_mask_benchmarks: "benchmarks/bedtools_consensus_mask"
+
 # Parâmetros de execução do FastQC
 fastqc:
   threads: 2
@@ -204,4 +208,10 @@ ivar:
     samtools_min_baseq: 30
     ivar_baseq: 30
     allele_freq: 0.50
+    min_depth: 100
+
+bedtools:
+  consensus_mask:
+    threads: 1
+    mem_mb: 512
     min_depth: 100

@@ -1,0 +1,11 @@
+name: bedtools
+
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+
+channel_priority: strict
+
+dependencies:
+  - bedtools=2.31.1
