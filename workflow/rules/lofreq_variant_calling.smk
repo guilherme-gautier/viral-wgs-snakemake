@@ -19,7 +19,7 @@ rule lofreq_indelqual:
         stdout=str(PATHS['lofreq_variant_calling_logs']/"indelqual"/"{sample}"/"{sample}_lofreq_indelqual.stdout.log"),
         stderr=str(PATHS['lofreq_variant_calling_logs']/"indelqual"/"{sample}"/"{sample}_lofreq_indelqual.stderr.log"),
     benchmark:
-        str(PATHS['lofreq_variant_calling_logs']/"indelqual"/"{sample}"/"{sample}_lofreq_indelqual.tsv"),
+        str(PATHS['lofreq_variant_calling_benchmarks']/"indelqual"/"{sample}"/"{sample}_lofreq_indelqual.tsv"),
     conda:
         "../envs/lofreq.yaml"
     shell:
@@ -51,8 +51,10 @@ rule lofreq_variant_calling:
         reference=str(PATHS['viral_reference_fasta']),
         fai=str(PATHS['viral_reference_fai']),
     output:
-        raw_vcf=temp(str(PATHS['lofreq_variant_calling_results']/"{sample}"/"{sample}.lofreq.raw.vcf")),
-        vcf=str(PATHS['lofreq_variant_calling_results']/"{sample}"/"{sample}.lofreq.vcf"),
+        raw_vcf=temp(str(PATHS['lofreq_variant_calling_results']/"{sample}"/"{sample}.lofreq.raw.vcf.gz")),
+        raw_tbi=temp(str(PATHS['lofreq_variant_calling_results']/"{sample}"/"{sample}.lofreq.raw.vcf.gz.tbi")),
+        filtered_vcf=str(PATHS['lofreq_variant_calling_results']/"{sample}"/"{sample}.lofreq.vcf.gz"),
+        filtered_tbi=str(PATHS['lofreq_variant_calling_results']/"{sample}"/"{sample}.lofreq.vcf.gz.tbi"),
     params:
         min_baseq=config['lofreq']['variant_calling']['min_baseq'],
         min_alt_baseq=config['lofreq']['variant_calling']['min_alt_baseq'],
@@ -92,6 +94,6 @@ rule lofreq_variant_calling:
             "--cov-min {params.min_cov} "
             "--af-min {params.allele_freq} "
             "-i {output.raw_vcf:q} "
-            "-o {output.vcf:q} "
+            "-o {output.filtered_vcf:q} "
             ">> {log.stdout:q} "
             "2>> {log.stderr:q} "

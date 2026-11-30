@@ -113,8 +113,9 @@ rule all:
 
         # LoFreq - Módulo: lofreq_variant_calling.smk - Rule: lofreq_variant_calling
         expand(
-                str(PATHS['lofreq_variant_calling_results']/"{sample}"/"{sample}.lofreq.vcf"),
-                sample=SAMPLES
+                str(PATHS['lofreq_variant_calling_results']/"{sample}"/"{sample}.lofreq.vcf.gz{ext}"),
+                sample=SAMPLES,
+                ext=['', '.tbi']
         ),
 
         # iVar - Módulo: ivar_variant_calling.smk - Rule: ivar_variant_calling
