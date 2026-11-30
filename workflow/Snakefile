@@ -123,6 +123,12 @@ rule all:
                 sample=SAMPLES
         ),
 
+        # BEDTools - Módulo: bedtools_consensus_mask.smk - Rule: bedtools_consensus_mask
+        expand(
+                str(PATHS['bedtools_consensus_mask_results']/"{sample}"/"{sample}.low_depth.bed"),
+                sample=SAMPLES
+        ),
+
 # Importação dos módulos
 include: "rules/fastqc_raw.smk"
 include: "rules/multiqc_raw.smk"
@@ -142,3 +148,4 @@ include: "rules/multiqc_samtools_coverage.smk"
 include: "rules/samtools_faidx.smk"
 include: "rules/lofreq_variant_calling.smk"
 include: "rules/ivar_variant_calling.smk"
+include: "rules/bedtools_consensus_mask.smk"
