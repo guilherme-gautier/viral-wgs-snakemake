@@ -1,0 +1,12 @@
+name: lofreq
+
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+
+channel_priority: strict
+
+dependencies:
+  - lofreq=2.1.5
+  - samtools=1.21
