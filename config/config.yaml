@@ -228,6 +228,7 @@ ivar:
     low_depth_char: "N"
     mem_mb: 512
 
+# Parâmetros de execução do BEDTools
 bedtools:
   consensus_mask:
     threads: 1
