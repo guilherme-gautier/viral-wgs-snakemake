@@ -130,6 +130,12 @@ rule all:
                 sample=SAMPLES
         ),
 
+        # BCFtools - Módulo: bcftools_consensus.smk - Rule: bcftools_consensus
+        expand(
+                str(PATHS['bcftools_consensus_results']/"{sample}"/"{sample}.bcftools.consensus.fasta"),
+                sample=SAMPLES
+        ),
+
 # Importação dos módulos
 include: "rules/fastqc_raw.smk"
 include: "rules/multiqc_raw.smk"
@@ -150,3 +156,4 @@ include: "rules/samtools_faidx.smk"
 include: "rules/lofreq_variant_calling.smk"
 include: "rules/ivar_variant_calling.smk"
 include: "rules/bedtools_consensus_mask.smk"
+include: "rules/bcftools_consensus.smk"

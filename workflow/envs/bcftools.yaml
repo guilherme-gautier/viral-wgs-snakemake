@@ -1,0 +1,11 @@
+name: bcftools
+
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+
+channel_priority: strict
+
+dependencies:
+  - bcftools=1.25
