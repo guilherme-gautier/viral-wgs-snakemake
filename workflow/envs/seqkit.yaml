@@ -1,0 +1,10 @@
+name: seqkit
+
+channels:
+  - conda-forge
+  - bioconda
+
+channel_priority: strict
+
+dependencies:
+  - seqkit=2.14.0
