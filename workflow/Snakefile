@@ -155,6 +155,18 @@ rule all:
                 sample=SAMPLES
         ),
 
+        # QUAST - Módulo: quast_consensus_bcftools.smk - Rule: quast_consensus_bcftools
+        expand(
+                str(PATHS['quast_consensus_bcftools_results']/"report.{ext}"),
+                ext=['html', 'tsv', 'txt']
+        ),
+        
+        # QUAST - Módulo: quast_consensus_ivar.smk - Rule: quast_consensus_ivar
+        expand(
+                str(PATHS['quast_consensus_ivar_results']/"report.{ext}"),
+                ext=['html', 'tsv', 'txt']
+        ),
+
 # Importação dos módulos
 include: "rules/fastqc_raw.smk"
 include: "rules/multiqc_raw.smk"
@@ -179,3 +191,5 @@ include: "rules/bcftools_consensus.smk"
 include: "rules/ivar_consensus.smk"
 include: "rules/seqkit_header_bcftools.smk"
 include: "rules/seqkit_header_ivar.smk"
+include: "rules/quast_consensus_bcftools.smk"
+include: "rules/quast_consensus_ivar.smk"

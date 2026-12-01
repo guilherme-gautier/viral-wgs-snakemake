@@ -1,0 +1,12 @@
+name: quast
+
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+
+channel_priority: strict
+
+dependencies:
+  - quast=5.3.0
+  - setuptools=84.2.1
