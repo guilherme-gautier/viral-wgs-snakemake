@@ -141,7 +141,19 @@ rule all:
                 str(PATHS['ivar_consensus_results']/"{sample}"/"{sample}.ivar.consensus.{suffix}"),
                 sample=SAMPLES,
                 suffix=['fa', 'qual.txt']
-        )
+        ),
+
+        # SeqKit - Módulo: seqkit_header_bcftools.smk - Rule: seqkit_header_bcftools
+        expand(
+                str(PATHS['seqkit_header_bcftools_results']/"{sample}"/"{sample}.bcftools.consensus.fasta"),
+                sample=SAMPLES
+        ),
+
+        # SeqKit - Módulo: seqkit_header_ivar.smk - Rule: seqkit_header_ivar
+        expand(
+                str(PATHS['seqkit_header_ivar_results']/"{sample}"/"{sample}.ivar.consensus.fasta"),
+                sample=SAMPLES
+        ),
 
 # Importação dos módulos
 include: "rules/fastqc_raw.smk"
@@ -165,3 +177,5 @@ include: "rules/ivar_variant_calling.smk"
 include: "rules/bedtools_consensus_mask.smk"
 include: "rules/bcftools_consensus.smk"
 include: "rules/ivar_consensus.smk"
+include: "rules/seqkit_header_bcftools.smk"
+include: "rules/seqkit_header_ivar.smk"
