@@ -1,0 +1,11 @@
+name: snpeff
+
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+
+channel_priority: strict
+
+dependencies:
+  - snpeff=5.4.0c
