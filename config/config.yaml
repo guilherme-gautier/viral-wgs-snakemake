@@ -115,6 +115,10 @@ paths:
   snpeff_annotation_logs: "logs/snpeff_annotation"
   snpeff_annotation_benchmarks: "benchmarks/snpeff_annotation"
 
+  multiqc_snpeff_results: "results/multiqc_snpeff"
+  multiqc_snpeff_logs: "logs/multiqc_snpeff"
+  multiqc_snpeff_benchmarks: "benchmarks/multiqc_snpeff"
+
 # Parâmetros de execução do FastQC
 fastqc:
   threads: 2
@@ -147,6 +151,10 @@ multiqc:
 
   samtools_coverage:
     title: "Relatório de Cobertura Horizontal: Samtools"
+    filename: "multiqc_report.html"
+
+  snpeff:
+    title: "Relatório de Anotação de Variantes: SnpEff"
     filename: "multiqc_report.html"
 
 # Parâmetros de execução do Fastp

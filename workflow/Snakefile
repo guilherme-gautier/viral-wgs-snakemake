@@ -184,6 +184,9 @@ rule all:
                 suffix=['vcf', 'html', 'csv', 'genes.txt']
         ),
 
+        # MultiQC - Módulo: multiqc_snpeff.smk - Rule: multiqc_snpeff
+        str(PATHS['multiqc_snpeff_results']/config['multiqc']['snpeff']['filename']),
+
 # Importação dos módulos
 include: "rules/fastqc_raw.smk"
 include: "rules/multiqc_raw.smk"
@@ -212,3 +215,4 @@ include: "rules/quast_consensus_bcftools.smk"
 include: "rules/quast_consensus_ivar.smk"
 include: "rules/snpeff_custom_database.smk"
 include: "rules/snpeff_annotation.smk"
+include: "rules/multiqc_snpeff.smk"
