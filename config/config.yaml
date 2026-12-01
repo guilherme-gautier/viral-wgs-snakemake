@@ -105,6 +105,16 @@ paths:
   quast_consensus_ivar_logs: "logs/quast_consensus_ivar"
   quast_consensus_ivar_benchmarks: "benchmarks/quast_consensus_ivar"
 
+  viral_reference_genbank: "resources/annotations/viral/ZIKV/NC_035889.1.gb"
+
+  snpeff_custom_database: "resources/databases/snpeff/custom/ZIKV"
+  snpeff_custom_database_logs: "logs/snpeff_custom_database"
+  snpeff_custom_database_benchmarks: "benchmarks/snpeff_custom_database"
+
+  snpeff_annotation_results: "results/snpeff_annotation"
+  snpeff_annotation_logs: "logs/snpeff_annotation"
+  snpeff_annotation_benchmarks: "benchmarks/snpeff_annotation"
+
 # Parâmetros de execução do FastQC
 fastqc:
   threads: 2
@@ -270,3 +280,12 @@ seqkit:
 quast:
   threads: 2
   mem_mb: 1024
+
+# Parâmetros de execução do SnpEff
+snpeff:
+  genome_id: "NC_035889.1"
+  genome_name: "Zika_virus"
+  data_dir: "."
+  no_intergenic: true
+  threads: 1
+  mem_mb: 2048

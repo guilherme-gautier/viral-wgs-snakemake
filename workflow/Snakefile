@@ -167,6 +167,23 @@ rule all:
                 ext=['html', 'tsv', 'txt']
         ),
 
+        # SnpEff - Módulo: snpeff_custom_database.smk - Rule: snpeff_custom_database
+        expand(
+                [
+                        str(PATHS['snpeff_custom_database']/"snpEff.config"),
+                        str(PATHS['snpeff_custom_database']/"{genome_id}"/"genes.gbk"),
+                        str(PATHS['snpeff_custom_database']/"{genome_id}"/"snpEffectPredictor.bin")
+                ],
+                genome_id=config['snpeff']['genome_id']
+        ),
+
+        # SnpEff - Módulo: snpeff_annotation.smk - Rule: snpeff_annotation
+        expand(
+                str(PATHS['snpeff_annotation_results']/"{sample}"/"{sample}.snpeff.{suffix}"),
+                sample=SAMPLES,
+                suffix=['vcf', 'html', 'csv', 'genes.txt']
+        ),
+
 # Importação dos módulos
 include: "rules/fastqc_raw.smk"
 include: "rules/multiqc_raw.smk"
@@ -193,3 +210,5 @@ include: "rules/seqkit_header_bcftools.smk"
 include: "rules/seqkit_header_ivar.smk"
 include: "rules/quast_consensus_bcftools.smk"
 include: "rules/quast_consensus_ivar.smk"
+include: "rules/snpeff_custom_database.smk"
+include: "rules/snpeff_annotation.smk"
