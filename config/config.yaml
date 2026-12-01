@@ -97,6 +97,14 @@ paths:
   seqkit_header_ivar_logs: "logs/seqkit_header_ivar"
   seqkit_header_ivar_benchmarks: "benchmarks/seqkit_header_ivar"
 
+  quast_consensus_bcftools_results: "results/quast_consensus_bcftools"
+  quast_consensus_bcftools_logs: "logs/quast_consensus_bcftools"
+  quast_consensus_bcftools_benchmarks: "benchmarks/quast_consensus_bcftools"
+
+  quast_consensus_ivar_results: "results/quast_consensus_ivar"
+  quast_consensus_ivar_logs: "logs/quast_consensus_ivar"
+  quast_consensus_ivar_benchmarks: "benchmarks/quast_consensus_ivar"
+
 # Parâmetros de execução do FastQC
 fastqc:
   threads: 2
@@ -258,3 +266,7 @@ seqkit:
     organism: "Zika_virus"
     reference: "NC_035889.1"
 
+# Parâmetros de execução do QUAST
+quast:
+  threads: 2
+  mem_mb: 1024
