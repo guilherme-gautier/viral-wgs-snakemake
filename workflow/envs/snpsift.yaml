@@ -1,0 +1,9 @@
+name: snpsift
+
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+
+dependencies:
+  - snpsift=5.4.0c
