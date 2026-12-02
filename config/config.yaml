@@ -119,6 +119,10 @@ paths:
   multiqc_snpeff_logs: "logs/multiqc_snpeff"
   multiqc_snpeff_benchmarks: "benchmarks/multiqc_snpeff"
 
+  snpsift_filter_results: "results/snpsif_filter"
+  snpsift_filter_logs: "logs/snpsif_filter"
+  snpsift_filter_benchmarks: "benchmarks/snpsif_filter"
+
 # Parâmetros de execução do FastQC
 fastqc:
   threads: 2
@@ -297,3 +301,9 @@ snpeff:
   no_intergenic: true
   threads: 1
   mem_mb: 2048
+
+# Parâmetros de execução do SnpSift
+snpsift:
+  expression: "!(ANN[*].EFFECT has 'synonymous_variant')"
+  threads: 1
+  mem_mb: 512

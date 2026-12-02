@@ -188,6 +188,12 @@ rule all:
         # MultiQC - Módulo: multiqc_snpeff.smk - Rule: multiqc_snpeff
         str(PATHS['multiqc_snpeff_results']/config['multiqc']['snpeff']['filename']),
 
+        # SnpSift - Módulo: snpsift_filter.smk - Rule: snpsift_filter
+        expand(
+                str(PATHS['snpsift_filter_results']/"{sample}"/"{sample}.snpeff.filtered.vcf"),
+                sample=SAMPLES
+        ),
+
 # Importação dos módulos
 include: "rules/fastqc_raw.smk"
 include: "rules/multiqc_raw.smk"
@@ -217,3 +223,4 @@ include: "rules/quast_consensus_ivar.smk"
 include: "rules/snpeff_custom_database.smk"
 include: "rules/snpeff_annotation.smk"
 include: "rules/multiqc_snpeff.smk"
+include: "rules/snpsift_filter.smk"
