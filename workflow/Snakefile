@@ -171,7 +171,8 @@ rule all:
         expand(
                 [
                         str(PATHS['snpeff_custom_database']/"snpEff.config"),
-                        str(PATHS['snpeff_custom_database']/"{genome_id}"/"genes.gbk"),
+                        str(PATHS['snpeff_custom_database']/"{genome_id}"/"genes.gff"),
+                        str(PATHS['snpeff_custom_database']/"{genome_id}"/"sequences.fa"),
                         str(PATHS['snpeff_custom_database']/"{genome_id}"/"snpEffectPredictor.bin")
                 ],
                 genome_id=config['snpeff']['genome_id']
