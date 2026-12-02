@@ -194,6 +194,9 @@ rule all:
                 sample=SAMPLES
         ),
 
+        # BEDOPS - Módulo: igv_roi_bed.smk - Rule: igv_roi_bed
+        str(PATHS['igv_roi_bed_results']/config['igv_roi_bed']['filename']),
+
 # Importação dos módulos
 include: "rules/fastqc_raw.smk"
 include: "rules/multiqc_raw.smk"
@@ -224,3 +227,4 @@ include: "rules/snpeff_custom_database.smk"
 include: "rules/snpeff_annotation.smk"
 include: "rules/multiqc_snpeff.smk"
 include: "rules/snpsift_filter.smk"
+include: "rules/igv_roi_bed.smk"

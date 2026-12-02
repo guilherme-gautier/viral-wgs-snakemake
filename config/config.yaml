@@ -123,6 +123,10 @@ paths:
   snpsift_filter_logs: "logs/snpsif_filter"
   snpsift_filter_benchmarks: "benchmarks/snpsif_filter"
 
+  igv_roi_bed_results: "results/genome_browser_tracks/roi/ZIKV"
+  igv_roi_bed_logs: "logs/igv_roi_bed"
+  igv_roi_bed_benchmarks: "benchmarks/igv_roi_bed"
+
 # Parâmetros de execução do FastQC
 fastqc:
   threads: 2
@@ -307,3 +311,10 @@ snpsift:
   expression: "!(ANN[*].EFFECT has 'synonymous_variant')"
   threads: 1
   mem_mb: 512
+
+# Parâmetros de execução do BEDOPS (gff2bed)
+igv_roi_bed:
+  feature: "mature_protein_region_of_CDS"
+  filename: "NC_035889.1.mature_proteins.bed"
+  threads: 1
+  mem_mb: 512  
