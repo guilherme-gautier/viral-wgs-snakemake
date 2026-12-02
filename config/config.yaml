@@ -105,7 +105,7 @@ paths:
   quast_consensus_ivar_logs: "logs/quast_consensus_ivar"
   quast_consensus_ivar_benchmarks: "benchmarks/quast_consensus_ivar"
 
-  viral_reference_genbank: "resources/annotations/viral/ZIKV/NC_035889.1.gb"
+  viral_reference_gff3: "resources/annotations/viral/ZIKV/NC_035889.1.gff3"
 
   snpeff_custom_database: "resources/databases/snpeff/custom/ZIKV"
   snpeff_custom_database_logs: "logs/snpeff_custom_database"
